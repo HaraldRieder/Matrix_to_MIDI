@@ -15,8 +15,10 @@ const struct Sound
   A200 = { 0,41 }, A200Tremolo1/*Wurlitzer*/ = { 0,43 }, FMPianoLayeredMKS = { 0,23 }, V3BellaLayeredCortales = { 0,54 },
   Organ776555678fast = { 1,1 }, Organ800000568fast = { 1,3 }, Organ008530000fast = { 1,5 }, Organ807800000slow = { 1,8 },
   HammondFull = { 1,20 }, ClassicOrganPipePosNazard = { 1,43 },
-  DigitalPad = { 2,1 }, DX1Toy = { 2,3 }, Brightness = { 2,5 }, FairlySpace = { 2,14 }, VFVox = { 2,16 }, IceRain = { 2,21 }, SoloVox = { 2,32 },
-  OBSoft = { 2,41 }, Ice = { 2,45 }, VPhrase = { 2,47 }, M12Brass = { 2,64 }, OBell = { 2,68 }, Brazza = { 2,71 }, OBLeadBPF24 = { 2,102 },
+  DigitalPad = { 2,1 }, DX1Toy = { 2,3 }, Brightness = { 2,5 }, Atmos = { 2,7 },
+  FairlySpace = { 2,14 }, VFVox = { 2,16 }, IceRain = { 2,21 }, SoloVox = { 2,32 },
+  OBSoft = { 2,41 }, Ice = { 2,45 }, VPhrase = { 2,47 }, Digisi = { 2,55 },
+  M12Brass = { 2,64 }, OBell = { 2,68 }, Brazza = { 2,71 }, OBLeadBPF24 = { 2,102 },
   SynBass = { 2,116 }, JBassSoft = { 2,121 }, CSClassicBass = { 2,122 }, MOBassENV = { 2,124 }, XBass1 = { 2,125 }, XBass2 = { 2,126 },
   VibraphoneFastTremolo = { 3,8 },
   GuitarNylon = { 3,22 }, GuitarNylonSoft = { 3,23 }, GuitarSteel = { 3,26 }, GuitarSteelSoft = { 3,27 },
@@ -28,8 +30,7 @@ const struct Sound
   Strings2Forte = { 4,8 }, Strings3 = { 4,13 },
   DiscoStringsLong = { 4,16 }, StringsPWMA = { 4,29 }, StringsM12D = { 4,42 },
   ClassicChoirAahFilter = { 4,65 }, GirlsDoo = { 4,76 },
-  USTrumpetSection = { 5,32 }, USTrumpTrombSection = { 5,42 },
-  UllianPiper = { 5,117 },
+  TubaSoft = { 5,21 }, USTrumpetSection = { 5,32 }, USTrumpTrombSection = { 5,42 }, UllianPiper = { 5,117 },
   PopDrumKit = { 4,120 }, JazzDrumKit = { 4,121 }, OrchestraPercussion = { 4,122 }, VoiceKit = { 4,123 },
   NoSound = { 0,127 };
 
@@ -67,14 +68,14 @@ const int n_bass_sounds = sizeof(bass_sounds) / sizeof (bass_sounds[0]);
  */
 struct Preset {
   const Sound & sound;
-  midi::DataByte volume; // difference from 100
-  midi::DataByte coarsetune; // difference from 0 [semitones]
+  int volume; // difference from 100
+  int coarsetune; // difference from 0 [semitones]
   midi::DataByte reverb; // absolute
   midi::DataByte chorus; // abs. value
-  midi::DataByte attack; // difference from 64
-  midi::DataByte decay;  // difference from 64
-  midi::DataByte release; // difference from 64
-  midi::DataByte cutoff; // difference from 64
+  int attack; // difference from 64
+  int decay;  // difference from 64
+  int release; // difference from 64
+  int cutoff; // difference from 64
 //  midi::DataByte finetune; // difference from 0 [cent]
 //  midi::DataByte pan; // difference from center position
 //  boolean mono; // 1 note only if true
@@ -290,8 +291,8 @@ void sendRegistration(const Registration * registration,
                  midi::MidiInterface<midi::SerialMIDI<HardwareSerial>> & interface) {
   sendGMReset(interface);
   flattenEQs(interface);
-  sendReverbType(&registration->reverbType, interface);
-  sendEffectType(&registration->effectType, interface);
+  sendReverbType(registration->reverbType, interface);
+  sendEffectType(registration->effectType, interface);
   sendPreset(&registration->left  , base_channel    , interface);                 
   sendPreset(&registration->right1, base_channel + 1, interface);                 
   sendPreset(&registration->right2, base_channel + 2, interface);
