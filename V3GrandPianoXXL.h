@@ -14,11 +14,11 @@ const struct Sound
   MK1DynoTremolo/*Fender Rhodes*/ = { 0,31 }, MK1DynoLayeredPad = { 0,32 }, MK1DynoLayeredFM = { 0,33 }, MK1Tremolo = { 0,37 }, MK1LayeredFM = { 0,39 },
   A200 = { 0,41 }, A200Tremolo1/*Wurlitzer*/ = { 0,43 }, FMPianoLayeredMKS = { 0,23 }, V3BellaLayeredCortales = { 0,54 },
   Organ776555678fast = { 1,1 }, Organ800000568fast = { 1,3 }, Organ008530000fast = { 1,5 }, Organ807800000slow = { 1,8 },
-  HammondFull = { 1,20 }, ClassicOrganPipePosNazard = { 1,43 },
+  HammondFull = { 1,20 }, PipeOrganPosNazard = { 1,43 },
   DigitalPad = { 2,1 }, DX1Toy = { 2,3 }, Brightness = { 2,5 }, Atmos = { 2,7 },
   FairlySpace = { 2,14 }, VFVox = { 2,16 }, IceRain = { 2,21 }, SoloVox = { 2,32 },
   OBSoft = { 2,41 }, Ice = { 2,45 }, VPhrase = { 2,47 }, Digisi = { 2,55 },
-  M12Brass = { 2,64 }, OBell = { 2,68 }, Brazza = { 2,71 }, OBLeadBPF24 = { 2,102 },
+  M12Brass = { 2,64 }, OBell = { 2,68 }, Brazza = { 2,71 }, VoxoNotch12 = { 2,91 }, OBLeadBPF24 = { 2,102 },
   SynBass = { 2,116 }, JBassSoft = { 2,121 }, CSClassicBass = { 2,122 }, MOBassENV = { 2,124 }, XBass1 = { 2,125 }, XBass2 = { 2,126 },
   VibraphoneFastTremolo = { 3,8 },
   GuitarNylon = { 3,22 }, GuitarNylonSoft = { 3,23 }, GuitarSteel = { 3,26 }, GuitarSteelSoft = { 3,27 },
@@ -91,7 +91,7 @@ struct Registration {
 
 const struct Registration  
   AintNoSunshine = { 1,2, {UprightJazzBass,15,0,2,0,0,0,10/*release*/}, {StringsPWMA,0,0,15}, {MK1Tremolo,-10,0,10,33} },
-  AllCriedOut = { 1,0, {SynBass,0,0,4,0,0,0,10/*release*/}, {GirlsDoo,0,0,15}, {OBSoft,-10,0,15,0,0,0,0,-12/*cutoff*/} },
+  AllCriedOut = { 1,0, {SynBass,0,0,4,0,0,0,10/*release*/}, {GirlsDoo,27,0,15}, {OBSoft,-10,0,15,0,0,0,0,-12/*cutoff*/} },
   Bedingungslos = { 1,0, {EBassPickDark,15,0,2,0,0,0,10/*release*/}, {VPhrase,0,0,15}, {GPViennaLayeredStrings,-10,0,15} },
   CatchTheRainbow = { 1,0, {EBassUS2,15,0,2,0,0,0,10/*release*/}, {ClassicChoirAahFilter,0,0,15}, {GPHamburgLayeredPad,-10,0,15} },
   DontPayTheFerryman = { 1,0, {EBassUS2,15,0,2,0,0,0,10/*release*/}, {AccordionMusetteVM,0,0,15}, {GPHamburgLayeredPad,-10,0,15} },
@@ -99,17 +99,22 @@ const struct Registration
   IchWillKeineSchokolade = { 1,0, {UprJazzBassVel96,15,0,2,0,0,0,10/*release*/}, {USTrumpetSection,0,0,15}, {Organ800000568fast,-55,0,15} }, 
   LetItRain = { 1,2, {EBassUS2,15,0,2,0,0,0,10/*release*/}, {HammondFull,0,0,15}, {MK1DynoTremolo,-10,0,10,33} },
   MeAndBobbyMcGee = { 1,0, {EBassUS1,15,0,2,0,0,0,10/*release*/}, {Organ776555678fast,0,0,15}, {Organ807800000slow,-41,0,15} }, 
-  NieGenug = { 1,0, {EBassUS2,15,0,2}, {Organ807800000slow,0,0,15}, {GuitarJazz2,-18,0,15,90/*chorus*/} }, 
+  NieGenug = { 1,0, {EBassUS2,15,0,2}, {Organ807800000slow,0,12,15}, {GuitarJazz2,-46,0,40,100/*chorus*/} }, 
   RideLikeTheWind = { 1,0, {MOBassENV,0,0,2,0,0,0,4/*release*/}, {M12Brass, 0,0,15}, {GPHamburgDream, -10,0,15} }, 
-  RollingInTheDeep = { 1,0, {EBassPickDark,15,0,2,0,0,0,10/*release*/}, {Strings3,0,-12/*transpose*/,15,0,-12/*attack*/,0,10/*release*/}, {GPHamburgRock, -10,0,15} },
+  //RollingInTheDeep = { 1,0, {EBassPickDark,15,0,2,0,0,0,10/*release*/}, {Strings3,0,-12/*transpose*/,15,0,-12/*attack*/,0,10/*release*/}, {GPHamburgRock, -10,0,15} },
+  RollingInTheDeep = { 1,0, {EBassPickDark,15,0,2,0,0,0,10/*release*/}, {Strings3,0,-12/*transpose*/}, {GPHamburgRock, -10,0,15} },
   SummerDreaming = { 1,0, {EBassFretless,15,0,2,0,0,10/*decay*/}, {Organ008530000fast,0,0,15}, {A200,-10,0,15,16/*chorus*/} }, 
   ThatOleDevilCalledLove = { 1,0, {UprightJazzBass,15,0,2}, {USTrumpTrombSection,0,0,15}, {GrandPianoHamburg,-10,0,15} },
   ThisIsTheLife = { 1,2, {EBassFretless,15,0,2,0,0,18/*decay*/}, {Strings2Forte,0,0,15}, {GuitarNylonSoft,-10,0,20,0,0,0,25/*release*/,-32/*cutoff*/} },
   ThisMasquerade = { 1,0, {UprightJazzBass,15,0,2,0,0,0,10/*release*/}, {VibraphoneFastTremolo,0,0,15}, {GrandPianoHamburg,-10,0,15} },
-  UnderneathYourClothes = { 1,0, {EBassFretless,15,0,2,0,0,18/*decay*/}, {SoloVox,0,12,15,0,0,8/*decay*/}, {StringsM12D,-41,0,15} },
-  AintNobody = { 5,1, {SynBass,7,0,2,0,0,18/*decay*/}, {OBLeadBPF24,27,0,29}, {MK1DynoLayeredFM,-32,0,15,20} };
+  UnderneathYourClothes = { 1,0, {EBassFretless,15,0,2,0,0,18/*decay*/}, {DigitalPad,0,12,15,0,0,8/*decay*/}, {StringsM12D,-41,0,15} },
+  AintNobody = { 5,1, {SynBass,7,0,2,0,0,18/*decay*/}, {OBLeadBPF24,27,0,29}, {MK1DynoLayeredFM,-32,0,15,20} },
+  Pipes = { 1,0, {StringsPWMA,8,12,15}, {UllianPiper,-10,0,15}, {PipeOrganPosNazard,0,-12,15} },
+  Dulcimers = { 1,0, {VoxoNotch12,-8,12,15}, {Dulcimer3,0,0,15}, {Dulcimer5Bowed,7,0,15} },
+  OberheimDX1 = { 1,0, {TubaSoft,0,0,15}, {DX1Toy,0,0,30}, {OBSoft,-8,0,15} },
+  VoxBell = { 1,0, {Atmos,0,0,15}, {OBell,0,0,30,5}, {VFVox,0,0,30} };
 
-const Registration * registrations[] = {
+const Registration * registrations_expression[] = {
   & AintNoSunshine, & AllCriedOut,
   & Bedingungslos,
   & CatchTheRainbow,
@@ -124,8 +129,12 @@ const Registration * registrations[] = {
   & UnderneathYourClothes,
   & AintNobody
 };
+const Registration * registrations_fade[] = {
+  &Pipes, &Dulcimers, &OberheimDX1, &VoxBell
+};
 
-const int n_registrations = sizeof(registrations) / sizeof (registrations[0]);
+const int n_registrations_expression = sizeof(registrations_expression) / sizeof (registrations_expression[0]);
+const int n_registrations_fade = sizeof(registrations_fade) / sizeof (registrations_fade[0]);
 
 enum GlobalNRPN {
   MainEQLowGain = 0x08, 
@@ -147,7 +156,7 @@ void sendGlobalNRPN(GlobalNRPN nrpn, byte value,
   buff[4] = nrpn;
   buff[5] = 0x06;
   buff[6] = value;
-  interface.sendSysEx(7, buff);
+  interface.sendSysEx(7, buff, true);
 }
 
 /**
@@ -155,18 +164,16 @@ void sendGlobalNRPN(GlobalNRPN nrpn, byte value,
  */
 void sendReverbType(midi::DataByte type, 
                     midi::MidiInterface<midi::SerialMIDI<HardwareSerial>> & interface) {
-  buff[0] = 0xf0;
-  buff[1] = 0x41;
-  buff[2] = 0x00;
-  buff[3] = 0x42;
-  buff[4] = 0x12;
-  buff[5] = 0x40;
-  buff[6] = 0x01;
-  buff[7] = 0x30;
-  buff[8] = type;
-  buff[9] = 0x00;
-  buff[10] = 0xf7;
-  interface.sendSysEx(11, buff);
+  buff[0] = 0x41;
+  buff[1] = 0x00;
+  buff[2] = 0x42;
+  buff[3] = 0x12;
+  buff[4] = 0x40;
+  buff[5] = 0x01;
+  buff[6] = 0x30;
+  buff[7] = type;
+  buff[8] = 0x00;
+  interface.sendSysEx(9, buff);
 }
 
 /**
@@ -174,28 +181,24 @@ void sendReverbType(midi::DataByte type,
  */
 void sendEffectType(midi::DataByte type,
                     midi::MidiInterface<midi::SerialMIDI<HardwareSerial>> & interface) {
-  buff[0] = 0xf0;
-  buff[1] = 0x41;
-  buff[2] = 0x00;
-  buff[3] = 0x42;
-  buff[4] = 0x12;
-  buff[5] = 0x40;
-  buff[6] = 0x01;
-  buff[7] = 0x38;
-  buff[8] = type;
-  buff[9] = 0x00;
-  buff[10] = 0xf7;
-  interface.sendSysEx(11, buff);
+  buff[0] = 0x41;
+  buff[1] = 0x00;
+  buff[2] = 0x42;
+  buff[3] = 0x12;
+  buff[4] = 0x40;
+  buff[5] = 0x01;
+  buff[6] = 0x38;
+  buff[7] = type;
+  buff[8] = 0x00;
+  interface.sendSysEx(9, buff);
 }
 
 void sendGMReset(midi::MidiInterface<midi::SerialMIDI<HardwareSerial>> & interface) {
-  buff[0] = 0xf0;
-  buff[1] = 0x7e;
-  buff[2] = 0x7f;
-  buff[3] = 0x09;
-  buff[4] = 0x01;
-  buff[5] = 0xf7;
-  interface.sendSysEx(6, buff);
+  buff[0] = 0x7e;
+  buff[1] = 0x7f;
+  buff[2] = 0x09;
+  buff[3] = 0x01;
+  interface.sendSysEx(4, buff);
 }
 
 /**
@@ -234,7 +237,7 @@ void sendMasterVolume(midi::DataByte volume,
 void sendFineTune(midi::DataByte value, 
                   midi::Channel channel, 
                   midi::MidiInterface<midi::SerialMIDI<HardwareSerial>> & interface) {
-  buff[0] = 0xB0 + channel;
+  buff[0] = 0xB0 | (channel - 1);
   buff[1] = 0x65;
   buff[2] = 0x00;
   buff[3] = 0x64;
@@ -251,13 +254,14 @@ void sendFineTune(midi::DataByte value,
 void sendCoarseTune(midi::DataByte value, 
                    midi::Channel channel, 
                    midi::MidiInterface<midi::SerialMIDI<HardwareSerial>> & interface) {
-  buff[0] = 0xB0 + channel;
+  buff[0] = 0xB0 | (channel - 1);
   buff[1] = 0x65;
   buff[2] = 0x00;
   buff[3] = 0x64;
   buff[4] = 0x02;
   buff[5] = 0x06;
   buff[6] = value;
+  //Serial.print("Sending ");Serial.print(buff[6]);Serial.print(" on channel ");Serial.println(channel);
   interface.sendSysEx(7, buff, true);                    
 }
 

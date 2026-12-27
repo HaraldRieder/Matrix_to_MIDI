@@ -29,6 +29,8 @@ direct port I/O code, too. See platform.txt.
 
 MIDI_CREATE_INSTANCE(HardwareSerial, Serial1, midi1);
 
+// Attention! The MIDI library starts its enumeration with 1, 
+// while the MIDI specification's channel values start with 0.
 midi::Channel channel = 1;
 
 /*--------------------------------- setup and main loop ---------------------------------*/
@@ -49,6 +51,8 @@ const int external_switch_pin = A0; // = F0 ATMega port+bit
 const int external_control_pin = A4; 
 int external_control_val = 1023; // 0..1023 analog value
 int external_val = MIDI_CONTROLLER_MAX; // 0..127 MIDI value
+enum ControlMode { EXPRESSION, FADER };
+int control_mode = EXPRESSION;
 const int volume_control_pin = A5;
 int volume_control_val = 1023; // 0..1023 analog value
 int volume_val = MIDI_CONTROLLER_MAX; // 0..127 MIDI value
@@ -57,7 +61,7 @@ boolean green_button = false; // "down"
 int external_switch = LOW;
 
 void setup() {
-  Serial.begin(9600); // debugging
+  Serial.begin(/*9600*/500000); // debugging
   pinMode(black_button_pin, INPUT_PULLUP);
   pinMode(green_button_pin, INPUT_PULLUP);
   pinMode(external_switch_pin, INPUT_PULLUP);
@@ -119,7 +123,10 @@ unsigned long last_blink = 0/*ms*/;
 boolean keyboard_led_on = false;
 
 /* 3 dodecimes to select left sounds */
-const midi::DataByte right_sounds_start = 12*3;
+const midi::DataByte expression_sounds_start = 12*3;
+
+/* 5 dodecimes to select left and expression layer sounds */
+const midi::DataByte fading_sounds_start = 12*5;
 
 // report the max. time between calls of scanMatrix, highest observed value: 24 us
 //#define DEBUG_EX_SCAN_TIME
@@ -332,19 +339,19 @@ void process(Event event, int value, int value2) {
         case note_off:
           if (split_position == no_key) {
             if (value < n_sounds) {
-              sendSound(sounds[value], channel, midi1);
               sendFineTune(0x40, channel, midi1);
               sendFineTune(0x40, channel + 1, midi1);
               sendFineTune(0x40, channel + 2, midi1);
               sendCoarseTune(0x40, channel, midi1);
               sendCoarseTune(0x40, channel + 1, midi1);
               sendCoarseTune(0x40, channel + 2, midi1);
+              sendSound(sounds[value], channel, midi1);
               externalControl(external_val);
               state = idle;
             }
           }
           else {
-            if (value < right_sounds_start) {
+            if (value < expression_sounds_start) {
               // set left sound
               if (left_transpose == 0) {
                 if (value < n_bass_sounds) {
@@ -361,10 +368,20 @@ void process(Event event, int value, int value2) {
               sendFineTune(0x38, channel, midi1);
               sendCoarseTune(0x40, channel, midi1);
             }
+            else if (value < fading_sounds_start) {
+              value -= expression_sounds_start;
+              if (value < n_registrations_expression) {
+                sendRegistration(registrations_expression[value], channel, midi1);
+                control_mode = EXPRESSION;
+                externalControl(external_val);
+                state = idle;
+              }
+            } 
             else {
-              value -= right_sounds_start;
-              if (value < n_registrations) {
-                sendRegistration(registrations[value], channel, midi1);
+              value -= fading_sounds_start;
+              if (value < n_registrations_fade) {
+                sendRegistration(registrations_fade[value], channel, midi1);
+                control_mode = FADER;
                 externalControl(external_val);
                 state = idle;
               }
@@ -568,6 +585,9 @@ void externalControl(int value) {
   else {
     // expression pedal controlling 1st right sound
     midi1.sendControlChange(midi::ExpressionController, value, channel + 1);
+    if (control_mode == FADER) {
+      midi1.sendControlChange(midi::ExpressionController, MIDI_CONTROLLER_MAX - value, channel + 2);
+    }
   }
 }
 
