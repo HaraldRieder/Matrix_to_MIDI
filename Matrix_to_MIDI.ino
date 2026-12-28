@@ -52,7 +52,9 @@ const int external_control_pin = A4;
 int external_control_val = 1023; // 0..1023 analog value
 int external_val = MIDI_CONTROLLER_MAX; // 0..127 MIDI value
 enum ControlMode { EXPRESSION, FADER };
-int control_mode = EXPRESSION;
+ControlMode control_mode = EXPRESSION;
+enum PresetMode { SOUND, REGISTRATION };
+PresetMode preset_mode = SOUND;
 const int volume_control_pin = A5;
 int volume_control_val = 1023; // 0..1023 analog value
 int volume_val = MIDI_CONTROLLER_MAX; // 0..127 MIDI value
@@ -337,8 +339,8 @@ void process(Event event, int value, int value2) {
     case wait_for_preset:
       switch (event) {
         case note_off:
-          if (split_position == no_key) {
-            if (value < n_sounds) {
+          if (value < n_sounds) {
+            if (split_position == no_key) {
               sendFineTune(0x40, channel, midi1);
               sendFineTune(0x40, channel + 1, midi1);
               sendFineTune(0x40, channel + 2, midi1);
@@ -347,11 +349,10 @@ void process(Event event, int value, int value2) {
               sendCoarseTune(0x40, channel + 2, midi1);
               sendSound(sounds[value], channel, midi1);
               externalControl(external_val);
-              state = idle;
+              state = idle; 
+              preset_mode = SOUND;
             }
-          }
-          else {
-            if (value < expression_sounds_start) {
+            else {
               // set left sound
               if (left_transpose == 0) {
                 if (value < n_bass_sounds) {
@@ -365,26 +366,28 @@ void process(Event event, int value, int value2) {
                   state = idle;
                 }
               }
-              sendFineTune(0x38, channel, midi1);
+              sendFineTune(0x40, channel, midi1);
               sendCoarseTune(0x40, channel, midi1);
             }
-            else if (value < fading_sounds_start) {
-              value -= expression_sounds_start;
-              if (value < n_registrations_expression) {
-                sendRegistration(registrations_expression[value], channel, midi1);
-                control_mode = EXPRESSION;
-                externalControl(external_val);
-                state = idle;
-              }
-            } 
-            else {
-              value -= fading_sounds_start;
-              if (value < n_registrations_fade) {
-                sendRegistration(registrations_fade[value], channel, midi1);
-                control_mode = FADER;
-                externalControl(external_val);
-                state = idle;
-              }
+          }
+          else if (value < fading_sounds_start) {
+            value -= expression_sounds_start;
+            if (value >= 0 && value < n_registrations_expression) {
+              sendRegistration(registrations_expression[value], channel, midi1);
+              control_mode = EXPRESSION;
+              externalControl(external_val);
+              state = idle;
+              preset_mode = REGISTRATION;
+            }
+          } 
+          else {
+            value -= fading_sounds_start;
+            if (value >= 0 && value < n_registrations_fade) {
+              sendRegistration(registrations_fade[value], channel, midi1);
+              control_mode = FADER;
+              externalControl(external_val);
+              state = idle;
+              preset_mode = REGISTRATION;
             }
           }
           return;
@@ -556,10 +559,10 @@ void externalSwitch() {
     return;
   }
   midi::DataByte ctrlval = (external_switch = val) == HIGH ? 127 : 0;
-  if (split_position == no_key) {
+  if (preset_mode == SOUND) {
     midi1.sendControlChange(midi::Sustain, ctrlval, channel);
   }
-  else if (left_transpose != 0) {
+  else if (split_position != no_key && left_transpose != 0) {
     // sustain pedal controls left section
     midi1.sendControlChange(midi::Sustain, ctrlval, channel);
   } 
@@ -579,7 +582,7 @@ void externalSwitch() {
 }
 
 void externalControl(int value) {
-  if (split_position == no_key) {
+  if (preset_mode == SOUND) {
     midi1.sendControlChange(midi::ExpressionController, value, channel);
   }
   else {
@@ -603,9 +606,15 @@ const midi::DataByte DefaultVelocity = 80;
 void handleKeyDownEvent(byte key, int t_raw) {
     midi::DataByte note = key + A;
     byte chan;
-    boolean duplicate = false;
+    boolean layered = false;
     if (split_position == no_key) {
-      chan = channel;
+      if (preset_mode == REGISTRATION) {
+        chan = channel + 1;
+        layered = true;
+      }
+      else {
+        chan = channel;
+      }
     } 
     else if (key < split_position) {
       // left section or whole keyboard
@@ -616,7 +625,7 @@ void handleKeyDownEvent(byte key, int t_raw) {
       // right section
       chan = channel + 1;
       note -= split_position >= 12 ? 12 : 0;
-      duplicate = true;
+      layered = true;
     }
     chan &= 0xf;
     int t = t_raw - settings.sensitivities[key] + meter_mean;
@@ -626,7 +635,7 @@ void handleKeyDownEvent(byte key, int t_raw) {
       t = 0;
     if (state != wait_for_split && state != wait_for_preset) {
       midi1.sendNoteOn(note, velocities[t], chan);
-      if (duplicate) {
+      if (layered) {
         midi1.sendNoteOn(note, velocities[t], chan + 1); 
       }
     }
@@ -644,7 +653,13 @@ void handleKeyUpEvent(byte key) {
     byte chan;
     boolean layered = false;
     if (split_position == no_key) {
-      chan = channel;
+      if (preset_mode == REGISTRATION) {
+        chan = channel + 1;
+        layered = true;
+      }
+      else {
+        chan = channel;
+      }
     } 
     else if (key < split_position) {
       // left section or whole keyboard
