@@ -348,9 +348,8 @@ void process(Event event, int value, int value2) {
               sendCoarseTune(0x40, channel + 1, midi1);
               sendCoarseTune(0x40, channel + 2, midi1);
               sendSound(sounds[value], channel, midi1);
-              externalControl(external_val);
-              state = idle; 
               preset_mode = SOUND;
+              state = idle;
             }
             else {
               // set left sound
@@ -375,9 +374,8 @@ void process(Event event, int value, int value2) {
             if (value >= 0 && value < n_registrations_expression) {
               sendRegistration(registrations_expression[value], channel, midi1);
               control_mode = EXPRESSION;
-              externalControl(external_val);
-              state = idle;
               preset_mode = REGISTRATION;
+              state = idle;
             }
           } 
           else {
@@ -385,11 +383,11 @@ void process(Event event, int value, int value2) {
             if (value >= 0 && value < n_registrations_fade) {
               sendRegistration(registrations_fade[value], channel, midi1);
               control_mode = FADER;
-              externalControl(external_val);
-              state = idle;
               preset_mode = REGISTRATION;
+              state = idle;
             }
           }
+          externalControl(external_val);
           return;
         case up_short:
         case down_short:

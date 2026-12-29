@@ -110,7 +110,7 @@ const struct Registration
   UnderneathYourClothes = { 1,0, {EBassFretless,15,0,2,0,0,18/*decay*/}, {DigitalPad,0,12,15,0,0,8/*decay*/}, {StringsM12D,-41,0,15} },
   AintNobody = { 5,1, {SynBass,7,0,2,0,0,18/*decay*/}, {OBLeadBPF24,27,0,29}, {MK1DynoLayeredFM,-32,0,15,20} },
   Pipes = { 1,0, {StringsPWMA,15,12,15}, {UllianPiper,-10,0,15}, {PipeOrganPosNazard,0,-12,15} },
-  Dulcimers = { 1,0, {VoxoNotch12,-8,12,15}, {Dulcimer3,0,0,15}, {Dulcimer5Bowed,7,0,15} },
+  Dulcimers = { 1,0, {VoxoNotch12,-8,12,15}, {Dulcimer3,0,0,15}, {Dulcimer5Bowed,7,0,15,0,0,0,-10/*release*/} },
   OberheimDX1 = { 1,0, {TubaSoft,0,0,15}, {DX1Toy,0,0,30}, {OBSoft,-8,0,15} },
   VoxBell = { 1,0, {Atmos,0,0,15}, {OBell,0,0,30,5}, {VFVox,0,0,30} };
 
