@@ -13,7 +13,8 @@ const struct Sound
   GPViennaDream = { 0,20 }, GPHamburgDream = { 0,21 },
   MK1DynoTremolo/*Fender Rhodes*/ = { 0,31 }, MK1DynoLayeredPad = { 0,32 }, MK1DynoLayeredFM = { 0,33 }, MK1Tremolo = { 0,37 }, MK1LayeredFM = { 0,39 },
   A200 = { 0,41 }, A200Tremolo1/*Wurlitzer*/ = { 0,43 }, FMPianoLayeredMKS = { 0,23 }, V3BellaLayeredCortales = { 0,54 },
-  Organ776555678fast = { 1,1 }, Organ800000568fast = { 1,3 }, Organ008530000fast = { 1,5 }, Organ807800000slow = { 1,8 },
+  Organ776555678slow = { 1,0 }, Organ776555678fast = { 1,1 }, Organ800000568slow = { 1,2 }, Organ800000568fast = { 1,3 }, 
+  Organ008530000slow = { 1,4 }, Organ008530000fast = { 1,5 }, Organ807800000slow = { 1,8 }, Organ807800000fast = { 1,9 },
   HammondFull = { 1,20 }, PipeOrganPosNazard = { 1,43 },
   DigitalPad = { 2,1 }, DX1Toy = { 2,3 }, Brightness = { 2,5 }, Atmos = { 2,7 },
   FairlySpace = { 2,14 }, VFVox = { 2,16 }, IceRain = { 2,21 }, SoloVox = { 2,32 },
@@ -112,7 +113,11 @@ const struct Registration
   Pipes = { 1,0, {StringsPWMA,15,12,15}, {UllianPiper,-10,0,15}, {PipeOrganPosNazard,0,-12,15} },
   Dulcimers = { 1,0, {VoxoNotch12,-8,12,15}, {Dulcimer3,0,0,15}, {Dulcimer5Bowed,7,0,15,0,0,0,-10/*release*/} },
   OberheimDX1 = { 1,0, {TubaSoft,0,0,15}, {DX1Toy,0,0,30}, {OBSoft,-8,0,15} },
-  VoxBell = { 1,0, {Atmos,0,0,15}, {OBell,0,0,30,5}, {VFVox,0,0,30} };
+  VoxBell = { 1,0, {Atmos,0,0,15}, {OBell,0,0,30,5}, {VFVox,0,0,30} },
+  Organ776555678 = { 1,0, {UprightJazzBass,15,0,2}, {Organ776555678fast,-20,0,15}, {Organ776555678slow,-36,0,15} },
+  Organ800000568 = { 1,0, {UprightJazzBass,15,0,2}, {Organ800000568fast,-13,0,15}, {Organ800000568slow,-26,0,15} },
+  Organ008530000 = { 1,0, {UprightJazzBass,15,0,2}, {Organ008530000fast,-10,0,15}, {Organ008530000slow,-22,0,15} },
+  Organ807800000 = { 1,0, {UprightJazzBass,15,0,2}, {Organ807800000fast,-12,0,15}, {Organ807800000slow,-24,0,15} };
 
 const Registration * registrations_expression[] = {
   & AintNoSunshine, & AllCriedOut,
@@ -130,7 +135,8 @@ const Registration * registrations_expression[] = {
   & AintNobody
 };
 const Registration * registrations_fade[] = {
-  &Pipes, &Dulcimers, &OberheimDX1, &VoxBell
+  &Pipes, &Dulcimers, &OberheimDX1, &VoxBell,
+  &Organ776555678, &Organ800000568, &Organ008530000, &Organ807800000
 };
 
 const int n_registrations_expression = sizeof(registrations_expression) / sizeof (registrations_expression[0]);
